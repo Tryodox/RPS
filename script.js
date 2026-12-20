@@ -15,16 +15,25 @@ function ComputerMove(){
     return computerChoice;
 }
 
-function Winner(me){
-    const you = ComputerMove();
-    if(me==you){
+function resetGame(){
+    p = 0;
+    c = 0;
+    resultMessage.textContent = "Make your move!";
+    cScore.textContent = c;
+    pScore.textContent = p;
+}
+
+function Winner(me,you){
+    if(me===you){
         return "draw";
     }
-    else if(me=="rock" && you =="scissors" || me=="paper" && you =="rock" || me=="scissors" && you =="paper"){
+    else if(me==="rock" && you ==="scissors" || 
+        me==="paper" && you ==="rock" || 
+        me==="scissors" && you ==="paper"){
         p++;
         pScore.textContent=p;
-        if(p==5){
-            return "Player Wins !!!, Reset to play again";
+        if(p===5){
+            return "You Win !!!, Reset to play again";
         }
         else{
             return "player";
@@ -33,64 +42,36 @@ function Winner(me){
     else{
         c++;
         cScore.textContent=c;
-        if(c==5){
-            return "Computer Wins !!!, Reset to play again";
+        if(c===5){
+            return "You Lose !!!, Reset to play again";
         }
         else{
             return "computer";
         }
     }
 }
+
+function playGame(playerMove){
+    if(p<5&&c<5){
+        const computerMove = ComputerMove();
+        const winner = Winner(playerMove,computerMove);
+        console.log(winner);
+        resultMessage.textContent= winner;
+    }
+}
+
 resetB.addEventListener("click", function(){
-    p = 0;
-    c = 0;
-    resultMessage.textContent = "Make your move!";
-    cScore.textContent = c;
-    pScore.textContent = p;
+    resetGame();
 })
 
 rockButton.addEventListener("click", function(){
-    const playerMove = "rock";
-    console.log("Rock button clicked");
-    if(p<5&&c<5){
-        const winner = Winner(playerMove);
-        console.log(winner);
-        resultMessage.textContent= winner;
-    }
+    playGame("rock");
 });
 
 paperButton.addEventListener("click", function(){
-    const playerMove = "paper";
-    console.log("Paper button clicked");
-    if(p<5&&c<5){
-        const winner = Winner(playerMove);
-        console.log(winner);
-        resultMessage.textContent= winner;
-    }
-    else{
-        if(p==5){
-            resultMessage.textContent="Player Wins !!!, Reset to play again"
-        }
-        else if(c==5){
-            resultMessage.textContent="Computer Wins !!!, Reset to play again"
-        }
-    }
+    playGame("paper");
 });
 
 scissorsButton.addEventListener("click", function(){
-    const playerMove = "scissors";
-    console.log("scissors button clicked");
-    if(p<5&&c<5){
-        const winner = Winner(playerMove);
-        console.log(winner);
-        resultMessage.textContent= winner;
-    }
-    else{
-        if(p==5){
-            resultMessage.textContent="Player Wins !!!, Reset to play again"
-        }
-        else if(c==5){
-            resultMessage.textContent="Computer Wins !!!, Reset to play again"
-        }
-    }
+    playGame("scissors");
 });
