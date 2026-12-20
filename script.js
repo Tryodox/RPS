@@ -6,12 +6,13 @@ const pScore = document.getElementById("player-score");
 const cScore = document.getElementById("computer-score");
 let p = 0,c=0;
 const resetB = document.getElementById("reset-button");
+const resultD = document.getElementById("result-description");
 
 function ComputerMove(){
-    const choices = ["rock", "paper", "scissors"];
+    const choices = ["Rock", "Paper", "Scissors"];
     const randomIndex = Math.floor(Math.random() * 3);
     const computerChoice = choices[randomIndex];
-    console.log(computerChoice);
+    resultD.textContent = "Computer's Move: "+computerChoice;
     return computerChoice;
 }
 
@@ -21,22 +22,23 @@ function resetGame(){
     resultMessage.textContent = "Make your move!";
     cScore.textContent = c;
     pScore.textContent = p;
+    resultD.textContent = "First to 5 points wins.";
 }
 
 function Winner(me,you){
     if(me===you){
-        return "draw";
+        return "Draw";
     }
-    else if(me==="rock" && you ==="scissors" || 
-        me==="paper" && you ==="rock" || 
-        me==="scissors" && you ==="paper"){
+    else if(me==="Rock" && you ==="Scissors" || 
+        me==="Paper" && you ==="Rock" || 
+        me==="Scissors" && you ==="Paper"){
         p++;
         pScore.textContent=p;
         if(p===5){
             return "You Win !!!, Reset to play again";
         }
         else{
-            return "player";
+            return "Player";
         }
     }
     else{
@@ -46,7 +48,7 @@ function Winner(me,you){
             return "You Lose !!!, Reset to play again";
         }
         else{
-            return "computer";
+            return "Computer";
         }
     }
 }
@@ -65,13 +67,13 @@ resetB.addEventListener("click", function(){
 })
 
 rockButton.addEventListener("click", function(){
-    playGame("rock");
+    playGame("Rock");
 });
 
 paperButton.addEventListener("click", function(){
-    playGame("paper");
+    playGame("Paper");
 });
 
 scissorsButton.addEventListener("click", function(){
-    playGame("scissors");
+    playGame("Scissors");
 });

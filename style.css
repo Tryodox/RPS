@@ -1,0 +1,135 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-container {
+    background-color: #1e293b;
+    width: 90%;
+    max-width: 500px;
+    padding: 35px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.game-container h1{
+    font-size:32px;
+    color:rgb(85, 195, 223);
+    margin-bottom: 10px;
+}
+
+.game-container p{
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.scoreboard{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.score {
+    background-color: #334155;
+    flex: 1;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.score h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.score p {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.choice {
+    height: 120px;
+    width: 120px;
+    border-radius: 50%;
+    border: none;
+    font-size: 20px;
+    margin: 10px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#rock {
+    background-color: rgb(109, 128, 216);
+}
+
+#paper {
+    background-color: rgb(105, 82, 158);
+}
+
+#scissors {
+    background-color: rgb(159, 180, 180);
+}
+
+.choice:hover {
+    transform: scale(1.1) translateY(-5px);
+    filter: brightness(95%);
+}
+
+.choice:active {
+    transform: scale(1);
+}
+
+.result {
+    background-color: #334155;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+#result-message {
+    margin-bottom: 10px;
+}
+
+#result-description {
+    margin-bottom: 0;
+}
+
+#reset-button{
+    border: none;
+    padding: 20px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background-color: rgb(202, 25, 25);
+    font-size: 20px;
+    color: white;
+    transition: transform 0.2s ease,filter 0.2s ease;
+    
+}
+
+#reset-button:hover{
+    transform: scale(105%);
+    cursor: pointer;
+}
+
+#reset-button:active{
+    filter: brightness(80%);
+}
